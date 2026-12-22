@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <style>
 #stage{position:fixed;inset:0;z-index:5;overflow:hidden;touch-action:none}
-#scene{position:absolute;left:0;right:0;top:0;bottom:128px;transform-origin:50% 50%}
+#scene{position:absolute;left:0;right:0;top:0;bottom:var(--cb,128px);transform-origin:50% 50%}
 .ctr{position:absolute;left:50%;top:50%}
 .ep{position:absolute;left:50%;top:50%;width:var(--ew);height:var(--eh);margin:calc(var(--eh)/-2) 0 0 calc(var(--ew)/-2);transform:translateY(var(--ey,0px)) rotate(var(--er,0deg));transform-origin:50% 90%}
 .eback{z-index:1;background:var(--tex),rgba(255,255,255,.42);border-radius:2px;box-shadow:0 24px 46px -16px rgba(70,25,20,.22),inset 0 0 0 1px rgba(0,0,0,.045)}
@@ -97,11 +97,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <style>
-#hint{position:fixed;left:0;right:0;bottom:128px;text-align:center;font:italic 17px CGI,serif;color:var(--red);opacity:0;transition:opacity .5s;pointer-events:none;z-index:6;margin:0}
+#hint{position:fixed;left:0;right:0;bottom:calc(var(--cb,128px) - 6px);text-align:center;font:italic 17px CGI,serif;color:var(--red);opacity:0;transition:opacity .5s;pointer-events:none;z-index:6;margin:0}
 #ctl{position:fixed;left:16px;right:16px;bottom:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:6;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;pointer-events:none}
 #ctl.on{opacity:1;transform:none;pointer-events:auto}
 .btn{font:10px Marc,serif;letter-spacing:.14em;padding:12px 6px;min-height:44px;min-width:0;flex:0 1 calc(33.3% - 6px);max-width:112px;border:1px solid var(--rose)}
 .btn:active{background:var(--red);color:#fff;border-color:var(--red)}
+@media (hover:hover){.btn{transition:background .2s,color .2s,border-color .2s}.btn:hover{border-color:var(--red);background:rgba(163,22,29,.06)}#go:hover{background:var(--red);color:#fff}}
 #bye{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:40px;z-index:10}
 #bye p{margin:0 0 10px;font:500 24px/1.3 CGM,serif}
 #bye i{display:block;font:18px/1.4 CGI,serif;margin-bottom:26px}
@@ -111,8 +112,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <button class="btn tback" id="bSobre" hidden style="position:fixed;z-index:21">‹ SOBRE</button>
 <nav id="ctl"><button class="btn" id="bFlip">GIRAR</button><button class="btn" id="bNota">CARTITA</button><button class="btn" id="bFrases">FRASES</button><button class="btn" id="bTree">ÁRBOL</button><button class="btn" id="bChoc">CHOCOLATE</button><button class="btn" id="bSave">GUARDAR</button></nav>
 <style>
-#saveV{display:grid;grid-template-rows:1fr auto;padding:64px 18px 22px;gap:12px}
-#sImg{width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;filter:drop-shadow(0 10px 20px rgba(60,20,20,.18))}
+#saveV{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px 18px 22px;gap:12px}
+#sImg{width:100%;height:100%;min-height:0;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;filter:drop-shadow(0 10px 20px rgba(60,20,20,.18))}
 #sBar{display:grid;justify-items:center;gap:10px}
 #sBar p{margin:0;font:italic 16px CGI,serif;text-align:center;min-height:1.2em}
 #sBtns{display:flex;gap:10px}#sBtns .btn{flex:none;min-width:110px}
@@ -329,7 +330,9 @@ function pocketSVG(hand) {
 let w = 330, h = 466, ew = 343, eh = 485, VH = innerHeight;
 function size() {
   VH = innerHeight;
-  w = Math.max(220, Math.min(innerWidth * .9, (VH - 226) * 421 / 595, 430));
+  const cb = (($('ctl') && $('ctl').offsetHeight) || 96) + 34;
+  document.documentElement.style.setProperty('--cb', cb + 'px');
+  w = Math.max(220, Math.min(innerWidth * .9, (VH - cb - 70) * 421 / 595, 540));
   h = w * 595 / 421; ew = w * 1.2; eh = h * 1.12;
   const r = document.documentElement.style;
   r.setProperty('--w', w + 'px'); r.setProperty('--h', h + 'px'); r.setProperty('--ew', ew + 'px'); r.setProperty('--eh', eh + 'px');
@@ -404,10 +407,13 @@ class Spring { constructor(v, k, z) { this.x = v; this.v = 0; this.t = v; this.k
   step(dt) { for (let i = 0; i < 2; i++) { const a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * dt / 2; this.x += this.v * dt / 2; } }
   settle() { this.x = this.t; this.v = 0; } }
 const F = new Spring(1, 120, .66);  // giro de la tarjeta: par = carta, impar = reverso rojo
+const envSc = () => { const cb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cb')) || 128, half = (VH - cb) / 2; return Math.min(.72, (half - 14 + VH * .1) / (eh * .74 + h / 2)); };
 const env = { ey: 0, er: 0, sc: .72, oy: 0, cx: 0, cy: 0, cr: 0, cs: 1 };
 let handW = 0, cardOn = false, lettered = false, drag = null, nameText = '', busy = false;
 const el = { scene: $('scene'), card: $('card'), flip: $('flip'), gs1: $('gs1'), hint: $('hint') };
 let layers = [];
+const tilt = { x: 0, y: 0, tx: 0, ty: 0 }, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (fine && !reduced) addEventListener('pointermove', e => { if (!cardOn || drag) { tilt.tx = tilt.ty = 0; return; } const r = el.card.getBoundingClientRect(); const nx = (e.clientX - r.left - r.width / 2) / r.width, ny = (e.clientY - r.top - r.height / 2) / r.height; const inside = Math.abs(nx) < .8 && Math.abs(ny) < .8; tilt.ty = inside ? clamp(nx * 10, -8, 8) : 0; tilt.tx = inside ? clamp(-ny * 8, -6, 6) : 0; });
 
 function applyEnv() {
   el.scene.style.transform = `translateY(${env.oy}px) scale(${env.sc})`;
@@ -417,7 +423,7 @@ const facingLetter = () => (((Math.round(F.t) % 2) + 2) % 2) === 0;
 function render() {
   const turn = Math.sin(Math.PI * (F.x - Math.floor(F.x))), lift = turn * .06;
   el.card.style.transform = `translate(${env.cx}px,${env.cy}px) rotate(${env.cr}deg) scale(${env.cs * (1 + lift)})`;
-  el.flip.style.transform = `rotateY(${F.x * 180}deg)`;
+  el.flip.style.transform = `rotateX(${tilt.x.toFixed(2)}deg) rotateY(${(F.x * 180 + tilt.y).toFixed(2)}deg)`;
   el.gs1.style.opacity = cardOn ? .9 * (1 - turn * .7) : 0;
   el.gs1.style.transform = `translate(0,${14 + lift * 160}px) scaleX(${(.97 * Math.abs(Math.cos(Math.PI * F.x))).toFixed(3)})`;
   const pv = clamp(F.v * 2.5, -9, 9);
@@ -490,7 +496,7 @@ async function start(name, handTxt) {
   armPull(ready);
   el.card.style.filter = reduced ? 'none' : 'blur(.5px)';
   $('stage').hidden = false;
-  env.sc = .72; env.oy = VH * .1; env.ey = -VH * 1.2; env.er = -9; env.cy = -eh * .012;
+  env.sc = envSc(); env.oy = VH * .1; env.ey = -VH * 1.2; env.er = -9; env.cy = -eh * .012;
   applyEnv(); render();
   const k = new Spring(-VH * 1.2, 90, .5), r = new Spring(-9, 70, .45); k.t = 0; r.t = 0;
   if (reduced) { env.ey = 0; env.er = 0; applyEnv(); }
@@ -514,9 +520,10 @@ async function openEnvelope() {
   el.card.style.zIndex = 6;
   cardOn = true; render();
   const cy = new Spring(env.cy, 110, .62); cy.t = 0;
+  const sc0 = env.sc;
   await Promise.all([
     tween(900, t => { env.ey = VH * 1.25 * E.in(t); env.er = 11 * t; applyEnv(); }),
-    tween(1050, t => { env.sc = lerp(.72, 1, E.out(t)); env.oy = lerp(VH * .1, 0, E.out(t)); applyEnv(); }),
+    tween(1050, t => { env.sc = lerp(sc0, 1, E.out(t)); env.oy = lerp(VH * .1, 0, E.out(t)); applyEnv(); }),
     reduced ? (env.cy = 0, Promise.resolve()) : new Promise(res => { let last = performance.now();
       const f = now => { const dt = Math.min(.033, (now - last) / 1000); last = now; cy.step(dt); env.cy = cy.x; if (Math.abs(cy.x) + Math.abs(cy.v) > .3) requestAnimationFrame(f); else { env.cy = 0; res(); } };
       requestAnimationFrame(f); })
@@ -671,7 +678,7 @@ const tree = (() => {
       hang.rotation.set(pend.b, 0, pend.a, 'YXZ');
     }
     camY += (camYt - camY) * Math.min(1, dt * 5);
-    const tf = Math.tan(cam.fov * Math.PI / 360), dist = Math.max(4.4, (mode === 'flat' ? 1.0 : .82) / (tf * cam.aspect));
+    const tf = Math.tan(cam.fov * Math.PI / 360), dist = Math.max(cam.aspect > 1 ? 1.45 / tf : 4.4, (mode === 'flat' ? 1.0 : .82) / (tf * cam.aspect));
     cam.position.set(0, camY + dist * Math.sin(.3), dist * Math.cos(.3)); cam.lookAt(0, camY, 0);
     rd.render(sc, cam);
     requestAnimationFrame(frame);
@@ -697,7 +704,7 @@ const choco = (() => {
   const RY = new Spring(0, 110, .62);
   const st = $('cStage'), hint = t => $('cHint').textContent = t;
   function dims() {
-    bw = Math.min(innerWidth * .86, 330); bh = bw * .46; tw = Math.min(innerWidth * .84, 310); th = tw * .46; s0 = bw * .86 / tw;
+    bw = Math.min(innerWidth * .86, innerWidth > 900 ? 440 : 330); bh = bw * .46; tw = Math.min(innerWidth * .84, innerWidth > 900 ? 410 : 310); th = tw * .46; s0 = bw * .86 / tw;
     const r = $('chocoV').style; r.setProperty('--bw', bw + 'px'); r.setProperty('--bh', bh + 'px'); r.setProperty('--tw', tw + 'px'); r.setProperty('--th', th + 'px');
   }
   function zig(top) {
@@ -821,7 +828,7 @@ function miniSVG(i) {
 
 const frases = (() => {
   let made = false, cards = [];
-  const mw = () => Math.min(innerWidth * .66, 280);
+  const mw = () => Math.min(innerWidth * .66, 280, innerHeight * .4) * (innerWidth > 900 ? 1.2 : 1);
   const put = c => c.n.style.transform = `translate(${c.x + c.ox}px,${c.y + c.oy}px) rotate(${c.r + c.or}deg) scale(${c.s})`;
   function make() {
     const st = $('fStage');
@@ -881,7 +888,7 @@ const nota = (() => {
   const setFold = a => { fold = a; $('nTop').style.transform = `rotateX(${a}deg)`; const k = Math.abs(a) / 180;
     $('nshF').style.opacity = .22 * k; $('nshB').style.opacity = .22 * (1 - k); $('note').style.transform = `translateY(${(-nh / 4 * k).toFixed(1)}px) rotate(${(-2 * k).toFixed(2)}deg)`; };
   async function make() {
-    nw = Math.min(innerWidth * .78, 300); nh = nw * 1.15; lh = nw * .085;
+    nw = Math.min(innerWidth * .78, innerWidth > 900 ? 400 : 300, innerHeight * .5); nh = nw * 1.15; lh = nw * .085;
     const V = $('notaV').style; V.setProperty('--nw', nw + 'px'); V.setProperty('--nh', nh + 'px'); V.setProperty('--lh', lh + 'px'); V.setProperty('--fs', (lh * .74).toFixed(1) + 'px');
     const n = await noteFor(nameText), hand = $('hand') ? $('hand').textContent : '';
     const cx = document.createElement('canvas').getContext('2d'); cx.font = `${(lh * .74).toFixed(1)}px CAV`;
@@ -944,11 +951,11 @@ async function toEnvelope() {
   const ey0 = env.ey, er0 = env.er;
   snd.paper(.5, .1);
   await Promise.all([
-    tween(900, t => { env.sc = lerp(1, .72, E.inOut(t)); env.oy = lerp(0, VH * .1, E.inOut(t)); env.ey = lerp(ey0, 0, E.out(t)); env.er = lerp(er0, 0, E.out(t)); applyEnv(); }),
-    tween(900, t => { env.cy = lerp(0, -eh * .82, E.inOut(t)); render(); })
+    tween(900, t => { env.sc = lerp(1, envSc(), E.inOut(t)); env.oy = lerp(0, VH * .1, E.inOut(t)); env.ey = lerp(ey0, 0, E.out(t)); env.er = lerp(er0, 0, E.out(t)); applyEnv(); }),
+    tween(900, t => { env.cy = lerp(0, -eh * .74, E.inOut(t)); render(); })
   ]);
   el.card.style.zIndex = 2; snd.paper(.7, .12);
-  await tween(850, t => { env.cy = lerp(-eh * .82, -eh * .012, E.inOut(t)); el.card.style.filter = reduced ? 'none' : `blur(${(.5 * t).toFixed(2)}px)`; render(); });
+  await tween(850, t => { env.cy = lerp(-eh * .74, -eh * .012, E.inOut(t)); el.card.style.filter = reduced ? 'none' : `blur(${(.5 * t).toFixed(2)}px)`; render(); });
   armPull(Promise.resolve()); setHint('Desliza hacia arriba para sacar la tarjeta');
   busy = false;
 }
@@ -1091,6 +1098,7 @@ function tick(now) {
   if (!reduced) sky.draw(dt, cardOn ? F.v * .5 : 0);
   if (cardOn) {
     if (!drag) { if (reduced) F.settle(); else F.step(dt); }
+    tilt.x += (tilt.tx - tilt.x) * Math.min(1, dt * 6); tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 6);
     if (!lettered && facingLetter() && !drag && Math.abs(F.x - F.t) < .04) { lettered = true; revealLetter(); }
     render();
     setHint(facingLetter() ? (lettered ? '' : '') : 'Toca o desliza para darle la vuelta');
