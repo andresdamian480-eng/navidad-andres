@@ -25,6 +25,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<style>
+#lang{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:2px;background:rgba(246,244,241,.85);border-radius:22px;padding:0 4px}
+#lang button{font:10px Marc,serif;letter-spacing:.14em;color:var(--rose);min-width:40px;min-height:44px;padding:0 6px}
+#lang button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:6px}
+#lang button:focus-visible{outline:1.5px solid var(--red);outline-offset:-6px}
+</style>
+<div id="lang" role="group" aria-label="Idioma · Language · Sprache"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="de">DE</button></div>
 <div id="frame"></div>
 
 <style>
@@ -48,10 +55,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </style>
 <section id="ask" hidden>
 <form id="f" autocomplete="off">
-<small>NAVIDAD&nbsp;&nbsp;2026</small>
-<h1>¿Cómo te llamas?</h1>
+<small data-i18n="nav">NAVIDAD&nbsp;&nbsp;2026</small>
+<h1 data-i18n="ask">¿Cómo te llamas?</h1>
 <input id="nm" name="nombre" maxlength="40" autocapitalize="words" spellcheck="false" placeholder="Escribe tu nombre" aria-label="Tu nombre">
-<button id="go" type="submit">ABRIR</button>
+<button id="go" type="submit" data-i18n="open">ABRIR</button>
 </form>
 </section>
 
@@ -109,8 +116,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #bye b{font:400 22px Marc,serif;letter-spacing:.14em}
 </style>
 <p id="hint" aria-live="polite"></p>
-<button class="btn tback" id="bSobre" hidden style="position:fixed;z-index:21">‹ SOBRE</button>
-<nav id="ctl"><button class="btn" id="bFlip">GIRAR</button><button class="btn" id="bNota">CARTITA</button><button class="btn" id="bFrases">FRASES</button><button class="btn" id="bTree">ÁRBOL</button><button class="btn" id="bChoc">CHOCOLATE</button><button class="btn" id="bSave">GUARDAR</button></nav>
+<button class="btn tback" id="bSobre" hidden style="position:fixed;z-index:21" data-i18n="bEnv">‹ SOBRE</button>
+<nav id="ctl"><button class="btn" id="bFlip" data-i18n="bTurn">GIRAR</button><button class="btn" id="bNota" data-i18n="bNote">CARTITA</button><button class="btn" id="bFrases" data-i18n="bQuotes">FRASES</button><button class="btn" id="bTree" data-i18n="bTree">ÁRBOL</button><button class="btn" id="bChoc" data-i18n="bChoc">CHOCOLATE</button><button class="btn" id="bSave" data-i18n="bSave">GUARDAR</button></nav>
 <style>
 #saveV{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px 18px 22px;gap:12px}
 #sImg{width:100%;height:100%;min-height:0;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;filter:drop-shadow(0 10px 20px rgba(60,20,20,.18))}
@@ -118,7 +125,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #sBar p{margin:0;font:italic 16px CGI,serif;text-align:center;min-height:1.2em}
 #sBtns{display:flex;gap:10px}#sBtns .btn{flex:none;min-width:110px}
 </style>
-<section id="saveV" class="ov" hidden style="touch-action:auto"><button class="btn tback" id="sBack">‹ TARJETA</button><img id="sImg" alt="Recuerdo de Navidad: el sobre con la carta, las tarjetitas, la cartita, el chocolate y el llaverito"><div id="sBar"><p id="sMsg"></p><div id="sBtns"><button class="btn" id="sPng">FOTO</button><button class="btn" id="sPdf">PDF</button></div></div></section>
+<section id="saveV" class="ov" hidden style="touch-action:auto"><button class="btn tback" id="sBack" data-i18n="bCard">‹ TARJETA</button><img id="sImg" alt="Recuerdo de Navidad: el sobre con la carta, las tarjetitas, la cartita, el chocolate y el llaverito"><div id="sBar"><p id="sMsg"></p><div id="sBtns"><button class="btn" id="sPng" data-i18n="photo">FOTO</button><button class="btn" id="sPdf">PDF</button></div></div></section>
 <style>
 .ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:hidden;touch-action:none}
 .ovh{position:absolute;left:0;right:0;bottom:40px;margin:0;text-align:center;font:italic 17px CGI,serif;opacity:.8;pointer-events:none;padding:0 24px}
@@ -139,8 +146,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #note .cloud{clip-path:inset(0 0 100% 0);pointer-events:none}
 .nsh{position:absolute;inset:0;background:#3a2015;opacity:0;pointer-events:none}
 </style>
-<section id="frasesV" class="ov" hidden><button class="btn tback" id="fBackB">‹ TARJETA</button><div id="fStage"></div><p class="ovh">Toca o arrastra las tarjetitas</p></section>
-<section id="notaV" class="ov" hidden><button class="btn tback" id="nBackB">‹ TARJETA</button>
+<section id="frasesV" class="ov" hidden><button class="btn tback" id="fBackB" data-i18n="bCard">‹ TARJETA</button><div id="fStage"></div><p class="ovh" data-i18n="quotesHint">Toca o arrastra las tarjetitas</p></section>
+<section id="notaV" class="ov" hidden><button class="btn tback" id="nBackB" data-i18n="bCard">‹ TARJETA</button>
 <div id="nStage" role="button" tabindex="0" aria-label="Cartita doblada: toca para abrirla"><div id="note">
 <div class="nh bot"><div class="nc" id="ncB"></div></div>
 <div class="nh top" id="nTop"><div class="nf"><div class="nc" id="ncT"></div><div class="nsh" id="nshF"></div></div><div class="nb" id="nOut"></div><div class="nsh" id="nshB" style="transform:rotateX(180deg)"></div></div>
@@ -178,7 +185,7 @@ mask:radial-gradient(circle 4px at 0 50%,#0000 97%,#000) 0 0/51% 11px repeat-y,r
 .tstar{position:absolute;width:14px;height:14px}
 #cHint{position:absolute;left:0;right:0;bottom:84px;margin:0;text-align:center;font:italic 17px CGI,serif;opacity:.8;pointer-events:none;transition:opacity .4s}
 </style>
-<section id="chocoV" hidden><button class="btn tback" id="cBack">‹ TARJETA</button>
+<section id="chocoV" hidden><button class="btn tback" id="cBack" data-i18n="bCard">‹ TARJETA</button>
 <div id="cStage" role="button" tabindex="0" aria-label="Chocolate envuelto: toca para desenvolverlo"><div id="barW"><div id="bar">
 <div id="choc"></div><div id="ticket"><div class="tf front" id="tkF"></div><div class="tf back" id="tkB"></div></div>
 <div class="foil" id="foilT"><div class="fo"></div><div class="fi"></div></div><div class="foil" id="foilB"><div class="fo"></div><div class="fi"></div></div>
@@ -192,8 +199,8 @@ mask:radial-gradient(circle 4px at 0 50%,#0000 97%,#000) 0 0/51% 11px repeat-y,r
 #tctl{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:12px}
 #tctl .btn{min-width:104px;flex:none}
 </style>
-<section id="treeV" hidden><canvas id="tc" aria-label="Arbolito de acrílico en 3D"></canvas><button class="btn tback" id="tBack">‹ TARJETA</button><p id="tHint"></p><nav id="tctl"><button class="btn" id="tBuild">ARMAR</button><button class="btn" id="tKey">LLAVERO</button></nav></section>
-<section id="bye" hidden><div><p>La Navidad 2026 ya pasó.</p><i>Gracias por ser alguien especial en mi camino.<br>¡Feliz año!</i><b>ANDRÉS</b></div></section>
+<section id="treeV" hidden><canvas id="tc" aria-label="Arbolito de acrílico en 3D"></canvas><button class="btn tback" id="tBack" data-i18n="bCard">‹ TARJETA</button><p id="tHint"></p><nav id="tctl"><button class="btn" id="tBuild">ARMAR</button><button class="btn" id="tKey">LLAVERO</button></nav></section>
+<section id="bye" hidden><div><p data-i18n="bye1">La Navidad 2026 ya pasó.</p><i data-i18n-html="bye2">Gracias por ser alguien especial en mi camino.<br>¡Feliz año!</i><b>ANDRÉS</b></div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="wax" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#C9303A"/><stop offset=".55" stop-color="#A3161D"/><stop offset="1" stop-color="#7A0E13"/></radialGradient>
@@ -228,6 +235,84 @@ function tween(dur, fn, ease = x => x) {
   });
 }
 function until(cond) { return new Promise(r => { const f = () => cond() ? r() : requestAnimationFrame(f); f(); }); }
+/* ---------- idiomas: español, inglés, alemán ---------- */
+const I18N = {
+  es: {
+    title: 'Tarjeta de Navidad', nav: 'NAVIDAD\u00a0\u00a02026', ask: '¿Cómo te llamas?', ph: 'Escribe tu nombre', open: 'ABRIR',
+    from: 'De:', to: 'Para:', fromA: 'DE: ANDRÉS', bottom: '-por haber sido alguien especial en mi camino...',
+    pull: 'Desliza hacia arriba para sacar la tarjeta', turn: 'Toca o desliza para darle la vuelta',
+    bTurn: 'GIRAR', bNote: 'CARTITA', bQuotes: 'FRASES', bTree: 'ÁRBOL', bChoc: 'CHOCOLATE', bSave: 'GUARDAR', bEnv: '‹ SOBRE', bCard: '‹ TARJETA',
+    letter: ['Para una persona especial:', 'Hay personas que llegan a la vida y dejan una huella imposible de olvidar. Coincidir en este camino ha sido un verdadero regalo, y conocer a alguien así significó mucho para mí.', 'Gracias por cada enseñanza, cada palabra de aliento y cada momento compartido, y por la paciencia y el apoyo brindados a lo largo de este tiempo. Todo eso hizo el recorrido mucho más valioso.', 'Que esta Navidad llegue llena de paz, amor y alegría, y que el Año Nuevo traiga prosperidad, salud y nuevos comienzos llenos de éxito.', 'Con gratitud y cariño,'],
+    sig: 'Atte: Andrés García',
+    phrases: ['Que la luz de esta Navidad ilumine cada paso de tu nuevo año.', 'El mejor regalo es tener a quien abrazar.', 'Cree en la magia de los nuevos comienzos.', 'Que nunca te falten motivos para sonreír.', 'La Navidad no es un día, es una forma de vivir.', 'Lo que siembras con amor, florece en abundancia.', 'Cada final es el inicio de algo hermoso.', 'Que la paz habite en tu corazón y en tu hogar.', 'Brilla como la estrella más alta del árbol.', 'Agradece lo vivido y abraza lo que viene.', 'Los sueños grandes empiezan con un paso pequeño.', 'Que este nuevo año te encuentre feliz y en paz.'],
+    general: ['Gracias por ser especial este año para mí.', 'Gracias por haber vivido este año conmigo.', 'Gracias por haber estado conmigo este año. Tqm', 'Gracias por renovar un año más de amistad. Ily', 'Gracias por acompañarme, xoxo'], noteSign: 'Att: Andrés',
+    quotesHint: 'Toca o arrastra las tarjetitas', noteHint: 'Toca o desliza hacia arriba para abrir la cartita',
+    choc: 'Chocolatito', unwrap: 'Desliza el papel para desenvolverlo', foil: 'Toca el papel dorado para abrirlo', flipT: 'Toca el boleto para darle la vuelta',
+    tk1: 'BOLETO DORADO', tk2: 'Válido por un chocolate', tk3a: 'Perdón por no dártelo en persona:', tk3b: 'cóbralo cuando tú quieras.', no: 'Nº', tkBack: 'Presenta este boleto a Andrés y canjéalo por un chocolate de verdad.',
+    build: 'ARMAR', built: 'ARMADO', key: 'LLAVERO', tFlat: 'Toca ARMAR para ponerlo en su base', tBuilt: 'Arrastra para girarlo', tKey: 'Arrastra para que se balancee', tLoad: 'Cargando el arbolito…', tErr: 'No se pudo cargar el arbolito. Revisa tu conexión.',
+    engr: ['Recuerda', 'que tu niño', 'interior también', 'necesita ser feliz'],
+    prep: 'Preparando tu recuerdo…', hold: 'Mantén presionada la imagen para guardarla en tu celular.', saved: '¡Listo! Guardado.', dls: '¡Listo! Revisa tus descargas.', saveErr: 'No se pudo guardar aquí: mantén presionada la imagen para guardarla.', imgErr: 'No se pudo preparar la imagen en este navegador.', photo: 'FOTO', file: 'Tarjeta de Navidad',
+    bye1: 'La Navidad 2026 ya pasó.', bye2: 'Gracias por ser alguien especial en mi camino.<br>¡Feliz año!'
+  },
+  en: {
+    title: 'Christmas card', nav: 'CHRISTMAS\u00a0\u00a02026', ask: 'What’s your name?', ph: 'Type your name', open: 'OPEN',
+    from: 'From:', to: 'To:', fromA: 'FROM: ANDRÉS', bottom: '-for being someone special on my path...',
+    pull: 'Swipe up to pull out the card', turn: 'Tap or swipe to turn it over',
+    bTurn: 'TURN', bNote: 'NOTE', bQuotes: 'QUOTES', bTree: 'TREE', bChoc: 'CHOCOLATE', bSave: 'SAVE', bEnv: '‹ ENVELOPE', bCard: '‹ CARD',
+    letter: ['To a special person:', 'Some people come into your life and leave a mark that is impossible to forget. Crossing paths on this journey has been a true gift, and getting to know someone like that meant a lot to me.', 'Thank you for every lesson, every word of encouragement and every shared moment, and for the patience and support given throughout this time. All of it made the journey so much more meaningful.', 'May this Christmas arrive full of peace, love and joy, and may the New Year bring prosperity, health and new beginnings full of success.', 'With gratitude and love,'],
+    sig: 'Sincerely, Andrés García',
+    phrases: ['May the light of this Christmas brighten every step of your new year.', 'The best gift is having someone to hug.', 'Believe in the magic of new beginnings.', 'May you never run out of reasons to smile.', 'Christmas isn’t a day, it’s a way of living.', 'What you sow with love blooms in abundance.', 'Every ending is the start of something beautiful.', 'May peace live in your heart and in your home.', 'Shine like the star at the top of the tree.', 'Be thankful for what you’ve lived and embrace what’s coming.', 'Big dreams start with a small step.', 'May this new year find you happy and at peace.'],
+    general: ['Thank you for being special to me this year.', 'Thank you for living this year with me.', 'Thank you for being with me this year. Love you lots', 'Thank you for one more year of friendship. Ily', 'Thank you for being by my side, xoxo'], noteSign: 'Love, Andrés',
+    quotesHint: 'Tap or drag the little cards', noteHint: 'Tap or swipe up to open the note',
+    choc: 'Chocolate', unwrap: 'Slide the paper off to unwrap it', foil: 'Tap the gold foil to open it', flipT: 'Tap the ticket to flip it',
+    tk1: 'GOLDEN TICKET', tk2: 'Good for one chocolate', tk3a: 'Sorry I couldn’t give it to you in person:', tk3b: 'redeem it whenever you like.', no: 'No.', tkBack: 'Show this ticket to Andrés and trade it for a real chocolate.',
+    build: 'BUILD', built: 'BUILT', key: 'KEYCHAIN', tFlat: 'Tap BUILD to set it on its base', tBuilt: 'Drag to spin it', tKey: 'Drag to make it swing', tLoad: 'Loading the little tree…', tErr: 'The tree couldn’t load. Check your connection.',
+    engr: ['Remember', 'your inner', 'child also', 'needs to be happy'],
+    prep: 'Preparing your keepsake…', hold: 'Press and hold the image to save it on your phone.', saved: 'Done! Saved.', dls: 'Done! Check your downloads.', saveErr: 'Couldn’t save here: press and hold the image to save it.', imgErr: 'The image couldn’t be prepared in this browser.', photo: 'PHOTO', file: 'Christmas card',
+    bye1: 'Christmas 2026 is over.', bye2: 'Thank you for being someone special on my path.<br>Happy New Year!'
+  },
+  de: {
+    title: 'Weihnachtskarte', nav: 'WEIHNACHTEN\u00a0\u00a02026', ask: 'Wie heißt du?', ph: 'Schreib deinen Namen', open: 'ÖFFNEN',
+    from: 'Von:', to: 'Für:', fromA: 'VON: ANDRÉS', bottom: '-dafür, dass du ein besonderer Mensch auf meinem Weg warst...',
+    pull: 'Nach oben wischen, um die Karte herauszuziehen', turn: 'Tippen oder wischen zum Umdrehen',
+    bTurn: 'DREHEN', bNote: 'BRIEFCHEN', bQuotes: 'SPRÜCHE', bTree: 'BAUM', bChoc: 'SCHOKOLADE', bSave: 'SPEICHERN', bEnv: '‹ UMSCHLAG', bCard: '‹ KARTE',
+    letter: ['An einen besonderen Menschen:', 'Manche Menschen kommen in unser Leben und hinterlassen eine Spur, die man nie vergisst. Sich auf diesem Weg zu begegnen, war ein echtes Geschenk, und einen solchen Menschen kennenzulernen, hat mir viel bedeutet.', 'Danke für jede Lehre, jedes ermutigende Wort und jeden gemeinsamen Moment, und für die Geduld und Unterstützung in dieser ganzen Zeit. All das hat den Weg so viel wertvoller gemacht.', 'Möge dieses Weihnachtsfest voller Frieden, Liebe und Freude sein, und möge das neue Jahr Wohlstand, Gesundheit und neue Anfänge voller Erfolg bringen.', 'In Dankbarkeit und Herzlichkeit,'],
+    sig: 'Herzlichst, Andrés García',
+    phrases: ['Möge das Licht dieser Weihnacht jeden Schritt deines neuen Jahres erhellen.', 'Das schönste Geschenk ist, jemanden zum Umarmen zu haben.', 'Glaub an den Zauber des Neuanfangs.', 'Mögen dir die Gründe zum Lächeln nie ausgehen.', 'Weihnachten ist kein Tag, sondern eine Art zu leben.', 'Was du mit Liebe säst, blüht in Fülle.', 'Jedes Ende ist der Anfang von etwas Schönem.', 'Möge Frieden in deinem Herzen und deinem Zuhause wohnen.', 'Strahle wie der Stern an der Spitze des Baumes.', 'Sei dankbar für das Erlebte und umarme, was kommt.', 'Große Träume beginnen mit einem kleinen Schritt.', 'Möge dich das neue Jahr glücklich und in Frieden finden.'],
+    general: ['Danke, dass du dieses Jahr so besonders für mich warst.', 'Danke, dass du dieses Jahr mit mir erlebt hast.', 'Danke, dass du dieses Jahr bei mir warst. Hab dich lieb', 'Danke für ein weiteres Jahr Freundschaft. Ily', 'Danke, dass du mich begleitest, xoxo'], noteSign: 'Alles Liebe, Andrés',
+    quotesHint: 'Tippe die Kärtchen an oder zieh sie', noteHint: 'Tippe oder wisch nach oben, um das Briefchen zu öffnen',
+    choc: 'Schokolädchen', unwrap: 'Schieb das Papier weg, um sie auszupacken', foil: 'Tippe auf die Goldfolie, um sie zu öffnen', flipT: 'Tippe auf das Ticket, um es umzudrehen',
+    tk1: 'GOLDENES TICKET', tk2: 'Gültig für eine Schokolade', tk3a: 'Sorry, dass ich sie dir nicht persönlich gebe:', tk3b: 'lös es ein, wann immer du willst.', no: 'Nr.', tkBack: 'Zeig dieses Ticket Andrés und tausch es gegen eine echte Schokolade.',
+    build: 'AUFBAUEN', built: 'AUFGEBAUT', key: 'ANHÄNGER', tFlat: 'Tippe auf AUFBAUEN, um ihn auf den Sockel zu stellen', tBuilt: 'Ziehen, um ihn zu drehen', tKey: 'Ziehen, damit er schwingt', tLoad: 'Das Bäumchen wird geladen…', tErr: 'Das Bäumchen konnte nicht geladen werden. Prüfe deine Verbindung.',
+    engr: ['Denk daran:', 'auch dein', 'inneres Kind', 'will glücklich sein'],
+    prep: 'Dein Andenken wird vorbereitet…', hold: 'Halte das Bild gedrückt, um es auf deinem Handy zu speichern.', saved: 'Fertig! Gespeichert.', dls: 'Fertig! Schau in deine Downloads.', saveErr: 'Hier konnte nicht gespeichert werden: Halte das Bild gedrückt, um es zu speichern.', imgErr: 'Das Bild konnte in diesem Browser nicht erstellt werden.', photo: 'FOTO', file: 'Weihnachtskarte',
+    bye1: 'Weihnachten 2026 ist vorbei.', bye2: 'Danke, dass du ein besonderer Mensch auf meinem Weg bist.<br>Frohes neues Jahr!'
+  }
+};
+let LANG = (() => { try { const s = localStorage.getItem('tarjeta-lang'); if (I18N[s]) return s; } catch (e) {} const n = (navigator.language || 'es').slice(0, 2).toLowerCase(); return I18N[n] ? n : 'es'; })();
+const t = k => (I18N[LANG][k] ?? I18N.es[k]);
+const wrapText = (text, font, maxW) => {
+  const cx = document.createElement('canvas').getContext('2d'); cx.font = font; const out = []; let cur = '';
+  for (const wd of text.split(' ')) { const s2 = cur ? cur + ' ' + wd : wd; if (cx.measureText(s2).width > maxW && cur) { out.push(cur); cur = wd; } else cur = s2; }
+  if (cur) out.push(cur); return out;
+};
+/* misma composición que el PDF: Great Vibes 15.5, interlineado 19.5, centrado en el marco; se reduce si no cabe */
+function computeLetter() {
+  const H = 595, M = 26 + 1.5 * 28.3465, PAD = 20, left = M + 4 + PAD, width = 421 - 2 * (M + 4 + PAD), maxH = 595 - 2 * (M + 4) - 26;
+  let FS = 15.5, out;
+  for (; FS > 11; FS -= .5) {
+    const LEAD = FS * 19.5 / 15.5, SIG = FS * 20 / 15.5, items = [];
+    t('letter').forEach((p, i) => { if (i) items.push(null); items.push(...wrapText(p, `${FS}px GV`, width)); });
+    const hgt = items.reduce((a, it) => a + (it === null ? LEAD * .55 : LEAD), 0) + 6 + SIG;
+    let y = H / 2 + hgt / 2 - FS * .8; const L = [];
+    for (const it of items) { if (it === null) { y -= LEAD * .55; continue; } L.push([+(H - y).toFixed(2), it]); y -= LEAD; }
+    y -= 6;
+    out = { x: +left.toFixed(2), right: +(left + width).toFixed(2), fs: FS, sig: +SIG.toFixed(2), lines: L, sigY: +(H - y).toFixed(2), M: +M.toFixed(2) };
+    if (hgt <= maxH) break;
+  }
+  return out;
+}
+const phraseLines = i => wrapText(t('phrases')[i], '15px CGM', 160);
 
 /* ---------- mensajes ----------
    El PDF no trae nombres ni mensajes personalizados: todos ven la carta general.
@@ -270,14 +355,14 @@ function nameMarkup(lay, cx, baseY, draw) {
 }
 const wrap = (inner, vb = '0 0 421 595') => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const STITCH = `<rect x="26" y="26" width="369" height="543" fill="none" stroke="${SOFT}" stroke-width=".6" stroke-dasharray="4 3"/>`;
-const NAV = `<text class="mc" x="210.5" y="547" font-size="7" text-anchor="middle" fill="${ROSE}">NAVIDAD\u00a0\u00a02026</text>`;
+const NAV = () => `<text class="mc" x="210.5" y="547" font-size="7" text-anchor="middle" fill="${ROSE}">${t('nav')}</text>`;
 const star = (cx, cy, r, sw = .8) => { const d = r * .45; return `<path d="M${cx - r} ${cy}H${cx + r}M${cx} ${cy - r}V${cy + r}M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx - d} ${cy + d}L${cx + d} ${cy - d}" stroke="${RED}" stroke-width="${sw}" fill="none" stroke-linecap="round"/>`; };
 
 const PINK = '#F4C1CA', CARD = '#C62C3B', INK = '#2A2C33', THREAD = '#C7323D';
 const PARA_Y = 339.5;
 function handMarkup(txt, full) {
   const cx = document.createElement('canvas').getContext('2d');
-  cx.font = '15px CGM'; const pw = cx.measureText('Para:').width;
+  cx.font = '15px CGM'; const pw = cx.measureText(t('to')).width;
   cx.font = '26px CAV'; const tw = cx.measureText(txt).width;
   let x = 210.5 + pw / 2 + 6, y = PARA_Y + 2, fs = 26;
   const avail = 384 - x;
@@ -286,15 +371,16 @@ function handMarkup(txt, full) {
   return { W, svg: `<clipPath id="hc"><rect id="hcr" x="${(x - 4).toFixed(1)}" y="${(y - fs * 1.2).toFixed(1)}" width="${reduced || full ? W + 14 : 0}" height="${(fs * 1.7).toFixed(1)}"/></clipPath>
 <g clip-path="url(#hc)"><text id="hand" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="CAV" font-size="${fs.toFixed(1)}" fill="${INK}" transform="rotate(-2.5 ${x.toFixed(1)} ${y.toFixed(1)})">${esc(txt)}</text></g>` };
 }
+let LETTER = null;
 function letterPanel(lines, full) {
-  const L = D.letter, M = L.M, k = 1.12, x0 = M - 5, w0 = 421 - 2 * x0, h0 = 595 - 2 * x0, tx = (421 - w0 * k) / 2, ty = 26;
+  const L = LETTER, M = L.M, k = 1.12, x0 = M - 5, w0 = 421 - 2 * x0, h0 = 595 - 2 * x0, tx = (421 - w0 * k) / 2, ty = 26;
   let defs = '', body = '';
   lines.forEach(([y, t], i) => {
     defs += `<clipPath id="lc${i}"><rect class="lcr" x="0" y="${y - L.fs * 1.15}" width="${reduced || full ? 421 : L.x - 4}" height="${L.fs * 1.75}"/></clipPath>`;
     body += `<text class="gv" x="${L.x}" y="${y}" font-size="${L.fs}" clip-path="url(#lc${i})">${esc(t)}</text>`;
   });
   defs += `<clipPath id="lcs"><rect class="lcr" x="0" y="${L.sigY - L.sig * 1.15}" width="${reduced || full ? 421 : L.right - 150}" height="${L.sig * 1.8}"/></clipPath>`;
-  body += `<text class="gv" x="${L.right}" y="${L.sigY}" font-size="${L.sig}" text-anchor="end" clip-path="url(#lcs)">Atte: Andrés García</text>`;
+  body += `<text class="gv" x="${L.right}" y="${L.sigY}" font-size="${L.sig}" text-anchor="end" clip-path="url(#lcs)">${esc(t('sig'))}</text>`;
   return wrap(`<defs>${defs}</defs><rect width="421" height="595" fill="${CARD}"/>
 <g transform="translate(${tx.toFixed(2)} ${ty}) scale(${k}) translate(${-x0} ${-x0})">
 <rect x="${x0 + .8}" y="${x0 + 1.6}" width="${w0}" height="${h0}" fill="rgba(70,0,8,.28)"/>
@@ -310,9 +396,9 @@ const EVW = 505.2, EVH = 666.4;
 function pocketSVG(hand) {
   const L = layout('ANDRÉS', 325, 50), n = nameMarkup(L, 210.5, 307.5, false), s = L.size / 50, ox = (EVW - 421) / 2, oy = (EVH - 595) / 2 - EVH * .012;
   const print = `<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)})"><g opacity=".9">
-<text class="cm" x="${(n.firstX + 2 * s).toFixed(1)}" y="${(n.top - 62 * s).toFixed(1)}" font-size="13">De:</text>
-<text class="cm" x="210.5" y="${PARA_Y}" font-size="15" text-anchor="middle">Para:</text>
-<text class="ci" x="210.5" y="525" font-size="13" text-anchor="middle">-por haber sido alguien especial en mi camino...</text>${NAV}
+<text class="cm" x="${(n.firstX + 2 * s).toFixed(1)}" y="${(n.top - 62 * s).toFixed(1)}" font-size="13">${esc(t('from'))}</text>
+<text class="cm" x="210.5" y="${PARA_Y}" font-size="15" text-anchor="middle">${esc(t('to'))}</text>
+<text class="ci" x="210.5" y="525" font-size="13" text-anchor="middle">${esc(t('bottom'))}</text>${NAV()}
 <g fill="${RED}">${n.svg}</g></g>${hand.svg}</g>`;
   let r = 7, rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280 - .5; };
   const pts = [[24, 2]];
@@ -409,7 +495,7 @@ class Spring { constructor(v, k, z) { this.x = v; this.v = 0; this.t = v; this.k
 const F = new Spring(1, 120, .66);  // giro de la tarjeta: par = carta, impar = reverso rojo
 const envSc = () => { const cb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cb')) || 128, half = (VH - cb) / 2; return Math.min(.72, (half - 14 + VH * .1) / (eh * .74 + h / 2)); };
 const env = { ey: 0, er: 0, sc: .72, oy: 0, cx: 0, cy: 0, cr: 0, cs: 1 };
-let handW = 0, cardOn = false, lettered = false, drag = null, nameText = '', busy = false;
+let handText = '', handDone = false, envHint = '', handW = 0, cardOn = false, lettered = false, drag = null, nameText = '', busy = false;
 const el = { scene: $('scene'), card: $('card'), flip: $('flip'), gs1: $('gs1'), hint: $('hint') };
 let layers = [];
 const tilt = { x: 0, y: 0, tx: 0, ty: 0 }, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -469,7 +555,8 @@ function revealLetter() {
 /* ---------- sobre ---------- */
 function build(name, handTxt) {
   nameText = name;
-  const key = norm(name), lines = PERSONAL[key] || D.letter.lines;
+  LETTER = computeLetter(); handText = handTxt;
+  const key = norm(name), lines = LETTER.lines;
   const hand = handMarkup(handTxt); handW = hand.W;
   $('fLetter').insertAdjacentHTML('afterbegin', letterPanel(lines));
   $('fBack').innerHTML = backPanel();
@@ -508,10 +595,11 @@ async function start(name, handTxt) {
     requestAnimationFrame(f);
   });
   await writeHand();
-  setHint('Desliza hacia arriba para sacar la tarjeta');
+  handDone = true; envHint = 'pull'; setHint(t('pull'));
   landed();
 }
 async function openEnvelope() {
+  envHint = '';
   setHint('');
   snd.paper(.75, .13);
   const cy0 = env.cy;
@@ -544,7 +632,7 @@ function writeHand() {
 }
 /* ---------- arbolito de acrílico 3D (se arma en su base o se vuelve llavero) ---------- */
 const tree = (() => {
-  let T, rd, sc, cam, root, hang, base, ring, engr, mats, ready = false, open = false, mode = 'flat';
+  let texRef = null, T, rd, sc, cam, root, hang, base, ring, engr, mats, ready = false, open = false, mode = 'flat';
   let yaw = .45, yawV = 0, auto = true, drag = null, pend = { a: 0, v: 0, b: 0, bv: 0 }, camY = .32, camYt = .32, busyT = false, last = 0;
   const cv = $('tc'), hint = t => $('tHint').textContent = t;
   const DEPTH = .065, PIV = [-.19, 1.17], FLANGE = .709;
@@ -563,7 +651,7 @@ const tree = (() => {
     x.save(); x.translate(...P(.035, -.17)); x.rotate(-.47);
     x.fillStyle = 'rgba(255,238,238,.95)'; x.shadowColor = 'rgba(255,255,255,.8)'; x.shadowBlur = 3;
     const fs = 54; x.font = `${fs}px GV`; x.textAlign = 'center';
-    ['Recuerda', 'que tu niño', 'interior también', 'necesita ser feliz'].forEach((t, i, a) => x.fillText(t, 0, (i - (a.length - 1) / 2) * fs * 1.02 + fs * .3));
+    t('engr').forEach((ln, i, a) => x.fillText(ln, 0, (i - (a.length - 1) / 2) * fs * 1.02 + fs * .3));
     x.restore();
     return { c, w: maxX - minX, h: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
   }
@@ -593,7 +681,7 @@ const tree = (() => {
     const hole = new T.Path(); hole.absarc(PIV[0], .93, .026, 0, Math.PI * 2, true); ci.holes.push(hole);
     const tg = new T.Group();
     [[sh, 0], [ci, .0006]].forEach(([s, dz]) => { const g = new T.ExtrudeGeometry(s, ex); g.translate(0, 0, -DEPTH / 2 + dz); const m = new T.Mesh(g, [mats.face, mats.side]); m.castShadow = true; tg.add(m); });
-    const e = engraving(), tex = new T.CanvasTexture(e.c); tex.encoding = T.sRGBEncoding; tex.anisotropy = rd.capabilities.getMaxAnisotropy();
+    const e = engraving(), tex = new T.CanvasTexture(e.c); texRef = tex; tex.encoding = T.sRGBEncoding; tex.anisotropy = rd.capabilities.getMaxAnisotropy();
     const em = new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: .9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
     engr = [new T.Mesh(new T.PlaneGeometry(e.w, e.h), em), new T.Mesh(new T.PlaneGeometry(e.w, e.h), em.clone())];
     engr[0].position.set(e.cx, e.cy, DEPTH / 2 + .0049);
@@ -659,11 +747,11 @@ const tree = (() => {
     pend.a = 0; pend.v = reduced ? 0 : 1.6; pend.b = 0; pend.bv = reduced ? 0 : .5; busyT = false; sync();
   }
   function sync() {
-    $('tBuild').textContent = mode === 'built' ? 'ARMADO' : 'ARMAR';
-    $('tKey').textContent = mode === 'key' ? 'LLAVERO' : 'LLAVERO';
+    $('tBuild').textContent = mode === 'built' ? t('built') : t('build');
+    $('tKey').textContent = t('key');
     $('tBuild').disabled = mode === 'built'; $('tKey').disabled = mode === 'key';
     $('tBuild').style.opacity = mode === 'built' ? .45 : 1; $('tKey').style.opacity = mode === 'key' ? .45 : 1;
-    hint(mode === 'flat' ? 'Toca ARMAR para ponerlo en su base' : mode === 'built' ? 'Arrastra para girarlo' : 'Arrastra para que se balancee');
+    hint(t(mode === 'flat' ? 'tFlat' : mode === 'built' ? 'tBuilt' : 'tKey'));
   }
   function frame(now) {
     if (!open) return;
@@ -686,14 +774,15 @@ const tree = (() => {
   async function show() {
     $('treeV').hidden = false; open = true;
     if (!ready) {
-      hint('Cargando el arbolito…');
-      try { await load(); init(); } catch (err) { hint('No se pudo cargar el arbolito. Revisa tu conexión.'); return; }
+      hint(t('tLoad'));
+      try { await load(); init(); } catch (err) { hint(t('tErr')); return; }
     }
     resize(); sync(); last = performance.now(); requestAnimationFrame(frame);
   }
   function hide() { open = false; $('treeV').hidden = true; }
   $('tBuild').onclick = build; $('tKey').onclick = key; $('tBack').onclick = hide;
-  return { show };
+  function relang() { if (texRef) { texRef.image = engraving().c; texRef.needsUpdate = true; } if (ready) sync(); }
+  return { show, relang };
 })();
 $('bTree').onclick = () => { snd.paper(.2, .08); tree.show(); };
 
@@ -702,7 +791,7 @@ const choco = (() => {
   const c = { fa: 1, sx: 0, sy: 0, sr: 0, fo: 0, ty: 0, tz: 1, ts: 1, ry: 0, rx: 0, rz: 0, by: 0 };
   let stage = 'wrapped', built = false, drag = null, bw = 300, bh = 138, tw = 280, th = 129, s0 = 1;
   const RY = new Spring(0, 110, .62);
-  const st = $('cStage'), hint = t => $('cHint').textContent = t;
+  const st = $('cStage'); let hk = ''; const hint = k => { hk = k; $('cHint').textContent = k ? t(k) : ''; };
   function dims() {
     bw = Math.min(innerWidth * .86, innerWidth > 900 ? 440 : 330); bh = bw * .46; tw = Math.min(innerWidth * .84, innerWidth > 900 ? 410 : 310); th = tw * .46; s0 = bw * .86 / tw;
     const r = $('chocoV').style; r.setProperty('--bw', bw + 'px'); r.setProperty('--bh', bh + 'px'); r.setProperty('--tw', tw + 'px'); r.setProperty('--th', th + 'px');
@@ -723,19 +812,19 @@ const choco = (() => {
     $('choc').innerHTML = `<svg viewBox="0 0 302 138" preserveAspectRatio="none"><rect width="302" height="138" rx="6" fill="#43200f"/>${sq}</svg>`;
     $('sleeve').innerHTML = `<svg viewBox="0 0 220 158" preserveAspectRatio="none"><rect width="220" height="158" fill="${CARD}"/>
 <path d="M14 10V148M206 10V148" stroke="rgba(255,255,255,.75)" stroke-width=".9" stroke-dasharray="4 2.4"/>
-${star(110, 40, 6, .7).replace(RED, '#fff')}<text class="gv" x="110" y="90" font-size="34" text-anchor="middle" style="fill:#fff">Chocolatito</text>
-<text class="mc" x="110" y="122" font-size="7" text-anchor="middle" fill="#fff" letter-spacing="1.2">DE: ANDRÉS</text>
-<text class="mc" x="110" y="136" font-size="5.5" text-anchor="middle" fill="rgba(255,255,255,.75)">NAVIDAD\u00a0\u00a02026</text></svg>`;
+${star(110, 40, 6, .7).replace(RED, '#fff')}<text class="gv" x="110" y="90" font-size="34" text-anchor="middle" style="fill:#fff">${esc(t('choc'))}</text>
+<text class="mc" x="110" y="122" font-size="7" text-anchor="middle" fill="#fff" letter-spacing="1.2">${esc(t('fromA'))}</text>
+<text class="mc" x="110" y="136" font-size="5.5" text-anchor="middle" fill="rgba(255,255,255,.75)">${t('nav')}</text></svg>`;
     $('foilT').querySelector('.fo').style.clipPath = zig(true); $('foilB').querySelector('.fo').style.clipPath = zig(false);
     const key = norm(nameText), serial = ([...key].reduce((a, ch) => (a * 37 + ch.charCodeAt(0)) >>> 0, 11) % 9000 + 1000) + '-26';
     const hand = $('hand') ? $('hand').textContent : '';
     const corner = `<svg class="tstar" viewBox="-8 -8 16 16" style="%P">${star(0, 0, 5, .8).replace(RED, '#5a3a0c')}</svg>`;
     const cs = ['left:16px;top:12px', 'right:16px;top:12px', 'left:16px;bottom:12px', 'right:16px;bottom:12px'].map(p => corner.replace('%P', p)).join('');
-    $('tkF').innerHTML = `<div class="tkb"><div class="tk1">BOLETO DORADO</div><div class="tk2">Válido por un chocolate</div>
-<div class="tk3">Perdón por no dártelo en persona: cóbralo cuando tú quieras.</div>
-<div class="tk4"><span><em>Para:</em><i>${esc(hand)}</i></span><span>DE: ANDRÉS</span></div></div>${cs}`;
+    $('tkF').innerHTML = `<div class="tkb"><div class="tk1">${t('tk1')}</div><div class="tk2">${t('tk2')}</div>
+<div class="tk3">${esc(t('tk3a') + ' ' + t('tk3b'))}</div>
+<div class="tk4"><span><em>${esc(t('to'))}</em><i>${esc(hand)}</i></span><span>${esc(t('fromA'))}</span></div></div>${cs}`;
     $('tkB').innerHTML = `<div class="tkb"><svg viewBox="-12 -12 24 24" width="22" height="22">${star(0, 0, 9, 1).replace(RED, '#5a3a0c')}</svg>
-<div class="tk1">Nº ${serial} · NAVIDAD 2026</div><div class="tk3">Presenta este boleto a Andrés y canjéalo por un chocolate de verdad.</div>
+<div class="tk1">${t('no')} ${serial} · ${t('nav')}</div><div class="tk3">${esc(t('tkBack'))}</div>
 <div class="tk2" style="font-size:calc(var(--tw)*.07)">Andrés</div></div>${cs}`;
     built = true;
   }
@@ -751,13 +840,13 @@ ${star(110, 40, 6, .7).replace(RED, '#fff')}<text class="gv" x="110" y="90" font
   }
   function reset() {
     Object.assign(c, { fa: 1, sx: 0, sy: 0, sr: 0, fo: 0, ty: 0, tz: 1.5, ts: s0, ry: 0, rx: 0, rz: 0, by: 0 }); RY.x = RY.t = 0; RY.v = 0;
-    $('sleeve').style.display = ''; stage = 'wrapped'; hint('Desliza el papel para desenvolverlo'); render();
+    $('sleeve').style.display = ''; stage = 'wrapped'; hint('unwrap'); render();
   }
   async function slideOff(dir) {
     stage = 'busy'; hint(''); snd.paper(.5, .12);
     const x0 = c.sx, r0 = c.sr, to = dir * (innerWidth * .9);
     await tween(560, t => { c.sx = lerp(x0, to, E.in(t)); c.sy = 140 * t * t; c.sr = lerp(r0, dir * 22, t); render(); });
-    $('sleeve').style.display = 'none'; stage = 'foil'; hint('Toca el papel dorado para abrirlo');
+    $('sleeve').style.display = 'none'; stage = 'foil'; hint('foil');
   }
   async function openFoil() {
     stage = 'busy'; hint(''); snd.crinkle();
@@ -769,7 +858,7 @@ ${star(110, 40, 6, .7).replace(RED, '#fff')}<text class="gv" x="110" y="90" font
       c.tz = lerp(1.5, 90, Math.sin(Math.PI * Math.min(1, t * 1.4)) * .6 + e * .4); c.ty = lerp(0, ty1, b); c.by = lerp(0, by1, e);
       c.ts = lerp(s0, 1, e); c.ry = 360 * E.out(t); c.rz = -6 * Math.sin(Math.PI * t); c.fa = 1 - e; render();
     });
-    c.tz = 40; c.ry = 0; RY.x = RY.t = 0; stage = 'ticket'; hint('Toca el boleto para darle la vuelta'); render();
+    c.tz = 40; c.ry = 0; RY.x = RY.t = 0; stage = 'ticket'; hint('flipT'); render();
   }
   function frame(now) {
     if ($('chocoV').hidden) return;
@@ -805,6 +894,7 @@ ${star(110, 40, 6, .7).replace(RED, '#fff')}<text class="gv" x="110" y="90" font
   $('cBack').onclick = () => { $('chocoV').hidden = true; };
   addEventListener('resize', () => { if (!$('chocoV').hidden) { dims(); if (stage === 'wrapped') reset(); } });
   return {
+    relang() { if (built) { build(); hint(hk); } },
     show() {
       $('chocoV').hidden = false; dims(); if (!built) build();
       if (stage !== 'ticket') reset(); else render();
@@ -821,9 +911,9 @@ function pairFor() {
     return [i, j];
   }
 function miniSVG(i) {
-    const P = D.phrases[i], lh = 18, y0 = 99 + 6 - (P.length - 1) * lh / 2;
+    const P = phraseLines(i), lh = 18, y0 = 99 + 6 - (P.length - 1) * lh / 2;
     return wrap(`${star(105, 42, 6, .6)}${P.map((t, j) => `<text class="cm" x="105" y="${y0 + j * lh}" font-size="15" text-anchor="middle">${esc(t)}</text>`).join('')}
-<text class="mc" x="105" y="172" font-size="6.5" text-anchor="middle" fill="${ROSE}">DE: ANDRÉS</text>`, '0 0 210 198');
+<text class="mc" x="105" y="172" font-size="6.5" text-anchor="middle" fill="${ROSE}">${esc(t('fromA'))}</text>`, '0 0 210 198');
   }
 
 const frases = (() => {
@@ -835,7 +925,7 @@ const frases = (() => {
     $('frasesV').style.setProperty('--mw', mw() + 'px');
     cards = pairFor().map((ix, k) => {
       const n = document.createElement('div'); n.className = 'mini'; n.innerHTML = miniSVG(ix); st.appendChild(n);
-      const c = { n, x: 0, y: 0, r: 0, s: 1, ox: 0, oy: 0, or: 0, z: k + 1 };
+      const c = { n, ix, x: 0, y: 0, r: 0, s: 1, ox: 0, oy: 0, or: 0, z: k + 1 };
       n.style.zIndex = c.z;
       let d = null;
       n.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY, t: performance.now() }; n.setPointerCapture(e.pointerId); front(c); n.style.cursor = 'grabbing'; });
@@ -856,16 +946,15 @@ const frases = (() => {
     await Promise.all(cards.map((c, k) => sleep(k * 220).then(() => { const y0 = c.y, r0 = c.r;
       return tween(850, t => { const e2 = E.back(t); c.y = lerp(y0, slots[k][1], e2); c.r = lerp(r0, slots[k][2], E.out(t)); put(c); }); })));
   }
-  return { show() { $('frasesV').hidden = false; if (!made) make(); deal(); } };
+  return { show() { $('frasesV').hidden = false; if (!made) make(); deal(); }, relang() { cards.forEach(c => c.n.innerHTML = miniSVG(c.ix)); } };
 })();
 $('fBackB').onclick = () => $('frasesV').hidden = true;
 $('bFrases').onclick = () => frases.show();
 
 /* ---------- cartita hecha a mano ---------- */
-const SEALED = {"24eff117d36d4d280760fb73": ["s22mbLkj0A8bz1Cq", "WYFEXVfoGGrk+InBmpL386Tzu30jLg8ugLGXJVARaL9KQiutsh5ppCk+v9pm2eM10ziY7XmBR4zleWn6PUw2piOgLHQoqbozScBfQM8EsV1CFCzVzjaEYJxVsF8GsgqQY05Hsg=="], "be0adc5c032877391aacf569": ["IlXUUCeCiaXrLlha", "j5cc4gwRMWeL0v+jGV4XYHr2QMKrWFCe9UhhH0iAvkJs70MO5zVfXEId36W/SqquAvVpgLCh0KP/IJ0ZpXJOewiCDUk4+GEVPb4CqqpLAi1JA0l/gzO0KFeCVj/YrnoSZi/zQg=="], "4125bc14b0d8ca7baa9029f5": ["ROV5ADGg3pIrnA7C", "SvT97Tc4YqmdbN45GwahLOeNkwBN9U/mKJf4lLrutOxkfSLPdjNDXuaX//wAX5uRw5ekLfS4QRB3GqesV0doZHRc6fQndChfOJjg3ZrSA/VDfGd0kcXDjcaoN8ChxUuoqxLm3g=="], "7f95ec240bdbffaf2dfacc2a": ["zkJx9UYx90IRhRkq", "vifmSK8WC25kPUVYB8nLfT7zaAla+QUrB1HLk6KOuCipXFmIX2ACDQcanSalcQRfoP3fxAchFJ/GEoWPVvPBSZs5xnEFlUNDVsBWtliNHrr25vCigRwqE8cgVxBerwLvvxLS7A=="], "1db17124a5d27ce0d9af7153": ["dWJEf9+erS5lBlsZ", "gZh31Y4GQZPD/G2aWCxkLcDvkLNN2umwmnPLLWtcNShLQX2QfNN9bWCF6zLZSXvjtm/Mnd9mwIXf1gNvRKGfxBY0Dh+2DTK0vOxUisf4WjEGf2Bo6VJkLFYYOZCG4SIkzQDKqUlG/64BsHdKdvQSKtioXRy4JbASThhymcAkc5BuSYbSJvMtVPmDv3Gx7UiIycsTvjhHoK39"]};
+const SEALED = {"24eff117d36d4d280760fb73": ["s6xyU2YOYbjSOroP", "wHUpaAIiBYTkAkYA6gOioBOl32QrplSv8Ok2DxSb3AcPc9KJLk4U3CJafBJQ2YcA2fUw9fLnOS8H7vXryQEizXKGdvmXzUQCZaozrNO5pQDMXy4i6KC2sWa5kWEywl/35uVi+2uLS1NQIKTbk9hdGzSkvyOi08IaQso/ahlnaI2juQ6m86RGuNqHM1LJCpqKFB4cKz70ptvuJf7uN1inLQPetqDBBpDrrnoXg52OY6fPa8638pdJBC5trEPzZ0+TKKBI4pvx9deLLePBjl/EpB1SXSUyp+gB/hLRQffntYBMIymd9TgmvUIdqX45XbLrESP1/CYsjZjONLjhyRqZxSYZmsPPRBZ4IUsOkfasXUNTGz0CTil4UlnbwiWlU2/k4zs="], "be0adc5c032877391aacf569": ["fCI6J57KCnFV8Wls", "J3FRJd9QKvh9I9NceITwVJO3ynDmBb5qAXtKs4cThl1ZGvtqLbR1fKI9mnezfHd7EIxAxQqaxb+ZG7zVVvz+VZjobZ3PKmIf2y7Prw1hl4kW4IpIkPl2YnVsku5OcBgXhUP7O46J4o018jIU8QaVMGmkeeQVMQ4dgCBrk1R5CprLuJsSk1HEerdEjQcD+SgycfC4z7E9jqCvGTWHaOyj2FHD0JOq/RQ3gT0msd4707xZ43oWmELIhB3oqkFgaI0y8UkOZSH2XVulhM2VnXqRNtNi8cJrTjkI83iOck1u6pPVcmg2iPBik+Au+Yn35/VLBoXLnFm5uUQStLdEI/dWeFX0B9iZEfL98ojIp3Y6S9Pv/qfAjDL60dyfVsVOWP2+6lw="], "4125bc14b0d8ca7baa9029f5": ["PI7w8wHgaAwXQoeR", "VRZE8rX9Z13qfORhG1H6a2JB/bFJ8FB96iOKGI/Wvt6/V9AgKPcBlhF1Z0TzrKeDOPZmVvlovTzGSlb15V1roXjLHaLtifFPRUBIRc0EMzuV9N+phvUbybpyuOgF/I9GDancKF35mw4sCYQFkSUTaOCPqrKPif62P6nM4HnbE9t47UdZon+01pG5vlnZBNfy922ca9maXLS3ysmwxvpSr8FtYUM6YF5uFdisexSY2PE0BMoubX+0GTP0STbpJ2TMwTXn+Uo057Ihlc28ucKX+eFuICEgDsOCrLqV1/JAtwoXGmXfmwDUL+076heHK/G4SIpeUO6X8rDVPYh+uLWDd4mVAMs1ftwSjmJGnqZQyNXEwNbkYSv4TGbOefJP0zJzzjs="], "7f95ec240bdbffaf2dfacc2a": ["2kRlUKflFKxOeffe", "q0fOR/XIOMuW6un7XaA4M/GosLfS+KnNND+kHHl+TitMs3tZTty0aLhreX2cxOakIkz5v0ms3KPwLKgQjy4UAw8jpANDP3FrYJLKZ84jS1aYAtJY8URqyhenHsJxvirrcDKIIj07EHObPCYIiHdzvp6TrfX+i2spuiSVAPu02+1tKBBF/cUHJXZJB3/QlLF4/aPFo4d7A0cTHjWuBnYG6pw3n3d0rPxQOqeY/eb3gTbt7EwMpZV4cwTr8q5P2uyh4oayJBwaNW1wk2Ey4aWfE038LSx0F0aqFimLdkuiQPk4+nJuNqIPeaviyb2Ar2vLlObf+ROWE3lgVGid0dUtzXCs+1bDhtRCfWfsTero/v0m6jZ46hVuCB1khbl4MCaQrPY="], "1db17124a5d27ce0d9af7153": ["P32T5R1XTjP+9Izt", "ivcclxRVP2SyHfPGyyCtZ2wKq0W/Hc+TXglubdUJlWVHjhHhU9Qx7YMr3lu5rbpMxo+PZN9hnlISsD7R67hlQe+RYWTt1/PypjOm5P0EOhI/myU6bN0Axn2+F8T+3smkZp7ikArCWAGyXaI+KJArz2Z5tLcpjgpJi1yp1LV3JZmozbLPiDUzMxShy8Kw4elZv/ZoHJSoLRrzwooLzhiKI5YctqgN/eWdZ8SxnDCTNkdqECAK2MpLgbNgRfly5zKzpsY2Pql3R/fQNwTLv9Q566L6lLxpPzP+ar7X7KWwZlmp6plKwSiH5n+ghqzy7SJwjYMI2Aq1+cifMLZKOYlNGsiY5lW4CfU/VlIIktEyQe01yIcojQXeNUIvElfzvJynFuOcHIneP7wOZd/WeCw2sjCpRlMhpJrCIQMtg6KKwyhI3htj/uNGc7ZixVrASTkbPs08R8EN+CKj7iy1Rx6BlAzNsCrAKfsy612DCGJEPrj4afiwyFJLANYv3sIUNd9O4S4mSHq0meQZQgcM9qjJYmczyyZJWiCXzOq6XYW9SsuaFUJx8vZDvipgs3yzbm1uOXroEj1dnvv6wtkSS0b9ZFj+EFiQfW1BuCow8Hw6Fwuhsng4qLF1WJ00sTs="]};
 const NOTE_SALT = 'tarjeta-andres-2026';
 const CLOUD_IMG = 'data:image/png;base64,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';
-const GENERAL = ['Gracias por ser especial este año para mí.', 'Gracias por haber vivido este año conmigo.', 'Gracias por haber estado conmigo este año. Tqm', 'Gracias por renovar un año más de amistad. Ily', 'Gracias por acompañarme, xoxo'];
 const b64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
 async function noteFor(name) {
   const te = new TextEncoder(), full = norm(name), cands = [...new Set([full, full.split(' ')[0]])];
@@ -877,11 +966,11 @@ async function noteFor(name) {
       const km = await crypto.subtle.importKey('raw', te.encode(c), 'PBKDF2', false, ['deriveKey']);
       const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: te.encode(NOTE_SALT), iterations: 60000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e[0]) }, key, b64(e[1]));
-      const m = JSON.parse(new TextDecoder().decode(pt)); return { text: m.lines.join(' '), sign: m.sign };
+      const all = JSON.parse(new TextDecoder().decode(pt)), m = all[LANG] || all.es; return { text: m.lines.join(' '), sign: m.sign };
     }
   } catch (err) { /* sin cifrado disponible: mensaje general */ }
   const h = [...full].reduce((a, ch) => (a * 33 + ch.charCodeAt(0)) >>> 0, 5);
-  return { text: GENERAL[h % GENERAL.length], sign: 'Att: Andrés' };
+  const G = t('general'); return { text: G[h % G.length], sign: t('noteSign') };
 }
 const nota = (() => {
   let made = false, open = false, fold = -178, writing = false, nw = 280, nh = 322, lh = 24, lines = 0;
@@ -901,8 +990,9 @@ const nota = (() => {
     const cyR = (r0 + rows.length - 1) * lh - lh * .6;
     const cs = lh * 3.1, doodle = `<img class="cloud" alt="" src="${CLOUD_IMG}" style="position:absolute;left:${(nw * .14).toFixed(1)}px;top:${(cyR + lh * .55).toFixed(1)}px;width:${cs.toFixed(1)}px;height:${cs.toFixed(1)}px">`;
     $('ncT').innerHTML = html + doodle; $('ncB').innerHTML = html + doodle;
+    if (open) document.querySelectorAll('#note .ln, #note .cloud').forEach(x => x.style.clipPath = 'none');
     lines = rows.length;
-    $('nOut').innerHTML = `<div style="text-align:center;font:${(lh * .9).toFixed(1)}px CAV,cursive;color:#2A2C33">Para: ${esc(hand)}<div style="margin-top:6px"><svg viewBox="-8 -8 16 16" width="18" height="18">${star(0, 0, 6, .9)}</svg></div></div>`;
+    $('nOut').innerHTML = `<div style="text-align:center;font:${(lh * .9).toFixed(1)}px CAV,cursive;color:#2A2C33">${esc(t('to'))} ${esc(hand)}<div style="margin-top:6px"><svg viewBox="-8 -8 16 16" width="18" height="18">${star(0, 0, 6, .9)}</svg></div></div>`;
     made = true;
   }
   async function write() {
@@ -930,9 +1020,10 @@ const nota = (() => {
   st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
   st.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unfold(); } });
   return {
+    async relang() { made = false; if (!$('notaV').hidden) { await make(); if (!open) $('nHint').textContent = t('noteHint'); } },
     async show() {
       $('notaV').hidden = false; if (!made) await make();
-      if (!open) { setFold(-178); $('nHint').textContent = 'Toca o desliza hacia arriba para abrir la cartita';
+      if (!open) { setFold(-178); $('nHint').textContent = t('noteHint');
         const nn = $('note'); nn.animate([{ translate: `0 ${innerHeight * .7}px`, rotate: '14deg' }, { translate: '0 -10px', rotate: '-3deg', offset: .75 }, { translate: '0 0', rotate: '0deg' }], { duration: reduced ? 1 : 900, easing: 'cubic-bezier(.2,.8,.3,1)' }); snd.paper(.3, .1); }
       st.focus({ preventScroll: true });
     }
@@ -956,7 +1047,7 @@ async function toEnvelope() {
   ]);
   el.card.style.zIndex = 2; snd.paper(.7, .12);
   await tween(850, t => { env.cy = lerp(-eh * .74, -eh * .012, E.inOut(t)); el.card.style.filter = reduced ? 'none' : `blur(${(.5 * t).toFixed(2)}px)`; render(); });
-  armPull(Promise.resolve()); setHint('Desliza hacia arriba para sacar la tarjeta');
+  armPull(Promise.resolve()); envHint = 'pull'; setHint(t('pull'));
   busy = false;
 }
 $('bSobre').onclick = toEnvelope;
@@ -980,19 +1071,19 @@ const saver = (() => {
 <path d="M-.19 .855A.075 .075 0 1 0 -.19 1.005A.075 .075 0 1 0 -.19 .855ZM-.19 .904A.026 .026 0 1 1 -.19 .956A.026 .026 0 1 1 -.19 .904Z" fill="url(#acr)" fill-rule="evenodd" stroke="#ff6a5f" stroke-width=".006"/>
 <path d="M0 .39L-.357 -.387" stroke="rgba(255,225,225,.5)" stroke-width=".004"/></g>
 <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(-27)" fill="rgba(255,240,240,.95)" font-family="GV" font-size="15.5" text-anchor="middle">
-${['Recuerda', 'que tu niño', 'interior también', 'necesita ser feliz'].map((t, i) => `<text y="${(i - 1.5) * 16 + 5}">${t}</text>`).join('')}</g></g></g>`;
+${t('engr').map((ln, i) => `<text y="${(i - 1.5) * 16 + 5}">${esc(ln)}</text>`).join('')}</g></g></g>`;
   }
   function ticketSVG(hand) {
     let sc = ''; for (let y = 6; y < 138; y += 11) sc += `<circle cx="0" cy="${y}" r="4" fill="#000"/><circle cx="300" cy="${y}" r="4" fill="#000"/>`;
     return `<svg viewBox="0 0 300 138"><defs><mask id="tkm"><rect width="300" height="138" fill="#fff"/>${sc}</mask></defs>
 <g mask="url(#tkm)"><rect width="300" height="138" fill="url(#gold)"/>
 <rect x="14" y="9" width="272" height="120" fill="none" stroke="rgba(74,42,7,.6)"/><rect x="11" y="6" width="278" height="126" fill="none" stroke="rgba(74,42,7,.3)"/>
-<text x="150" y="30" font-family="Marc" font-size="7.5" letter-spacing="1.8" text-anchor="middle" fill="#4a2a07">BOLETO DORADO</text>
-<text x="150" y="62" font-family="GV" font-size="29" text-anchor="middle" fill="#5a1208">Válido por un chocolate</text>
-<text x="150" y="82" font-family="CGI" font-size="11.5" text-anchor="middle" fill="#4a2a07">Perdón por no dártelo en persona:</text>
-<text x="150" y="96" font-family="CGI" font-size="11.5" text-anchor="middle" fill="#4a2a07">cóbralo cuando tú quieras.</text>
-<text x="24" y="118" font-family="CGM" font-size="11" fill="#4a2a07">Para: <tspan font-family="CAV" font-size="14" fill="#2A2C33">${esc(hand)}</tspan></text>
-<text x="276" y="118" font-family="Marc" font-size="7.5" letter-spacing="1.3" text-anchor="end" fill="#4a2a07">DE: ANDRÉS</text></g></svg>`;
+<text x="150" y="30" font-family="Marc" font-size="7.5" letter-spacing="1.8" text-anchor="middle" fill="#4a2a07">${t('tk1')}</text>
+<text x="150" y="62" font-family="GV" font-size="29" text-anchor="middle" fill="#5a1208">${esc(t('tk2'))}</text>
+<text x="150" y="82" font-family="CGI" font-size="11.5" text-anchor="middle" fill="#4a2a07">${esc(t('tk3a'))}</text>
+<text x="150" y="96" font-family="CGI" font-size="11.5" text-anchor="middle" fill="#4a2a07">${esc(t('tk3b'))}</text>
+<text x="24" y="118" font-family="CGM" font-size="11" fill="#4a2a07">${esc(t('to'))} <tspan font-family="CAV" font-size="14" fill="#2A2C33">${esc(hand)}</tspan></text>
+<text x="276" y="118" font-family="Marc" font-size="7.5" letter-spacing="1.3" text-anchor="end" fill="#4a2a07">${esc(t('fromA'))}</text></g></svg>`;
   }
   function barSVG() {
     let sq = '';
@@ -1017,7 +1108,7 @@ ${['Recuerda', 'que tu niño', 'interior también', 'necesita ser feliz'].map((t
     const css = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch (e) { return []; } }).filter(r => r.type === 5).map(r => r.cssText).join('\n')
       + `.mc{font-family:Marc}.cm{font-family:CGM;fill:${RED}}.ci{font-family:CGI;fill:${RED}}.gv{font-family:GV;fill:${RED}}`;
     const hand = $('hand') ? $('hand').textContent : '';
-    const key = norm(nameText), lines = PERSONAL[key] || D.letter.lines;
+    const key = norm(nameText), lines = LETTER.lines;
     const [i1, i2] = pairFor();
     const sw = 620, sh = sw * EVH / EVW, sx = 230, sy = 520;
     const cw = sw / 1.2, ch = cw * 595 / 421, cx0 = sx + (sw - cw) / 2 - 20, cy0 = 150;
@@ -1034,7 +1125,7 @@ ${treeSVG()}
 <g filter="url(#ds)" transform="rotate(-6 190 1182)">${nest(await noteSVG(hand), 40, 1010, 300, 345)}</g>
 <g filter="url(#ds)" transform="rotate(4 860 1298)">${nest(barSVG(), 690, 1220, 340, 156)}</g>
 <g filter="url(#ds)" transform="rotate(-7 850 1189)">${nest(ticketSVG(hand), 700, 1120, 300, 138)}</g>
-<text x="540" y="1418" font-family="Marc" font-size="13" letter-spacing="3" text-anchor="middle" fill="${ROSE}">NAVIDAD\u00a0\u00a02026 · DE: ANDRÉS</text>`;
+<text x="540" y="1418" font-family="Marc" font-size="13" letter-spacing="3" text-anchor="middle" fill="${ROSE}">${t('nav')} · ${esc(t('fromA'))}</text>`;
     const defs = `<style>${css}</style>
 <filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#46161a" flood-opacity=".2"/></filter>
 <filter id="ds2" x="-30%" y="-10%" width="160%" height="130%"><feDropShadow dx="10" dy="16" stdDeviation="10" flood-color="#46161a" flood-opacity=".2"/></filter>
@@ -1063,29 +1154,29 @@ ${treeSVG()}
   }
   const msg = t => $('sMsg').textContent = t;
   async function save(kind) {
-    const fname = `Tarjeta de Navidad ${nameText.toLowerCase()}.${kind}`;
+    const fname = `${t('file')} ${nameText.toLowerCase()}.${kind}`;
     if (!dl && !window.claude) {
-      try { const blob = kind === 'pdf' ? await pdf() : png, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); msg('¡Listo! Revisa tus descargas.'); }
-      catch (e) { msg('Mantén presionada la imagen para guardarla en tu celular.'); }
+      try { const blob = kind === 'pdf' ? await pdf() : png, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); msg(t('dls')); }
+      catch (e) { msg(t('hold')); }
       return;
     }
-    if (!dl) { msg('Mantén presionada la imagen para guardarla en tu celular.'); return; }
+    if (!dl) { msg(t('hold')); return; }
     try {
       const data = kind === 'pdf' ? await pdf() : png;
       await dl.save({ filename: `Tarjeta de Navidad ${nameText.toLowerCase()}.${kind}`, data });
-      msg('¡Listo! Guardado.');
+      msg(t('saved'));
     } catch (e) {
-      msg(e && e.code === 'declined' ? '' : 'No se pudo guardar aquí: mantén presionada la imagen para guardarla.');
+      msg(e && e.code === 'declined' ? '' : t('saveErr'));
     }
   }
   $('sPng').onclick = () => save('png'); $('sPdf').onclick = () => save('pdf');
   $('sBack').onclick = () => $('saveV').hidden = true;
   return {
     async show() {
-      $('saveV').hidden = false; $('sImg').removeAttribute('src'); msg('Preparando tu recuerdo…');
+      $('saveV').hidden = false; $('sImg').removeAttribute('src'); msg(t('prep'));
       const can = dl || !window.claude; $('sPng').hidden = $('sPdf').hidden = !can;
-      try { $('sImg').src = await render2(); msg(can ? '' : 'Mantén presionada la imagen para guardarla en tu celular.'); }
-      catch (e) { msg('No se pudo preparar la imagen en este navegador.'); }
+      try { $('sImg').src = await render2(); msg(can ? '' : t('hold')); }
+      catch (e) { msg(t('imgErr')); }
     }
   };
 })();
@@ -1101,10 +1192,38 @@ function tick(now) {
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, dt * 6); tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 6);
     if (!lettered && facingLetter() && !drag && Math.abs(F.x - F.t) < .04) { lettered = true; revealLetter(); }
     render();
-    setHint(facingLetter() ? (lettered ? '' : '') : 'Toca o desliza para darle la vuelta');
+    setHint(facingLetter() ? '' : t('turn'));
+  } else if (envHint && !$('stage').hidden) { setHint(t(envHint));
   }
   requestAnimationFrame(tick);
 }
+
+/* ---------- cambio de idioma ---------- */
+function applyStatic() {
+  document.documentElement.lang = LANG; document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(n => n.textContent = t(n.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(n => n.innerHTML = t(n.dataset.i18nHtml));
+  $('nm').placeholder = t('ph');
+  document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === LANG));
+}
+function relangCard() {
+  if (!nameText) return;
+  LETTER = computeLetter();
+  $('fLetter').innerHTML = letterPanel(LETTER.lines, lettered);
+  const old = $('pocket').querySelector('svg'); if (old) old.remove();
+  const hand = handMarkup(handText, handDone); handW = hand.W;
+  $('pocket').insertAdjacentHTML('beforeend', pocketSVG(hand));
+  layers = [];
+  ['fLetter', 'fBack'].forEach(id => $(id).querySelectorAll('.l1,.l2').forEach(g => layers.push([g, g.classList.contains('l2') ? 1 : .5])));
+}
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => {
+  if (b.dataset.l === LANG) return;
+  LANG = b.dataset.l; try { localStorage.setItem('tarjeta-lang', LANG); } catch (e) {}
+  applyStatic(); relangCard(); choco.relang(); frases.relang(); nota.relang(); tree.relang();
+  if (!$('saveV').hidden) saver.show();
+  snd.paper(.15, .06); size();
+});
+applyStatic();
 
 /* ---------- inicio ---------- */
 document.fonts.ready.then(() => {
